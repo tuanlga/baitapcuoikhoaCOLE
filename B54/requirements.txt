@@ -1,0 +1,12 @@
+gradio==6.32.0
+langchain==1.5.2
+langchain_core==1.8.5
+langchain_mcp_adapters==0.3.2
+langchain_text_splitters==1.2.0
+langgraph==1.2.24
+mcp==2.3.0
+numpy==2.5.5
+pymupdf==2.2
+python-dotenv==1.2.4
+qdrant_client==1.20.0
+sentence_transformers==6.2.0
