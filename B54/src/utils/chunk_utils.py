@@ -23,6 +23,7 @@ def split_chunk(pages, chunk_size=900, chunk_overlap=150):
             "\n\n", "\n", ". ", " ", ""
         ]
     )
+    
     documents = [
         Document(
             page_content=doc["text"],
@@ -56,4 +57,5 @@ if __name__ == "__main__":
         path=r"C:\Users\Admin\Downloads\vietnamese_advanced_rag\vietnamese_advanced_rag\data\pdfs\Cam_nang_An_toan_truc_tuyen_94504.pdf"
     )
     chunks = split_chunk(pages, chunk_size=500, chunk_overlap=100)
+    print(chunks)
     
