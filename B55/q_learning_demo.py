@@ -1,4 +1,3 @@
-
 import gymnasium as gym
 import numpy as np
 import cv2
@@ -46,11 +45,13 @@ for ep in range(10000):
     for step in range(100):
         # tương đồng với việc ta xem bước này cho agent khám phá hay khai thác kinh nghiệm
         a = env.action_space.sample() if np.random.rand() < epsilon else np.argmax(Q[s])
+        # ns: trạng thái mới, terminate (term): rơi vào hố hoặc đến đích, truncate: game kết thúc do hết lượt
         ns, _, term, trunc, _ = env.step(a)
 
         cell = lake[ns // 5][ns % 5]
+        # r điểm thưởng
         r = 1 if cell == "G" else -1 if cell == "H" else 0
-
+        # Gt = Rt + 1 + Gt + 1
         target = r + gamma * (0 if term else np.max(Q[ns]))
         # Cập nhật Q
         Q[s, a] += alpha * (target - Q[s, a])
@@ -67,16 +68,15 @@ for ep in range(10000):
 
     if not running:
         break
+    # 1 khám phá --> khai thác
     epsilon = max(0.01, epsilon * decay)
 
 # Thử test
 s, _ = env.reset()
-path = [s]
 
 for step in range(100):
     a = np.argmax(Q[s])
     s, _, term, trunc, _ = env.step(a)
-    path.append(s)
     show("Kết quả sau khi training", ep + 1, step + 1, epsilon)
     time.sleep(0.5)
     if term or trunc:
