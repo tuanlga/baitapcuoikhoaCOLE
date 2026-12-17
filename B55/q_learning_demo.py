@@ -53,7 +53,7 @@ for ep in range(10000):
         r = 1 if cell == "G" else -1 if cell == "H" else 0
         # Gt = Rt + 1 + Gt + 1
         target = r + gamma * (0 if term else np.max(Q[ns]))
-        # Cập nhật Q
+        # Cập nhật Q TD
         Q[s, a] += alpha * (target - Q[s, a])
         s = ns
 
